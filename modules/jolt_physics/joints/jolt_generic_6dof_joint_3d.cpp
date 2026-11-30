@@ -648,6 +648,66 @@ float JoltGeneric6DOFJoint3D::get_applied_torque() const {
 	return total_lambda.Length() / last_step;
 }
 
+Vector3 JoltGeneric6DOFJoint3D::get_reaction_force() const {
+	const JPH::SixDOFConstraint *constraint = static_cast<const JPH::SixDOFConstraint *>(jolt_ref.GetPtr());
+	if (constraint == nullptr || !enabled) {
+		return Vector3();
+	}
+
+	const JoltSpace3D *space = get_space();
+	if (space == nullptr) {
+		return Vector3();
+	}
+
+	const float last_step = space->get_last_step();
+	if (unlikely(last_step == 0.0f)) {
+		return Vector3();
+	}
+
+	// Jolt only holds a world space impulse when the three linear axes are rigidly locked. Otherwise
+	// it holds one impulse per axis, along axes it does not expose.
+	for (int axis = AXIS_LINEAR_X; axis <= AXIS_LINEAR_Z; axis++) {
+		if (!constraint->IsFixedAxis((JoltAxis)axis) || constraint->GetLimitsSpringSettings((JoltAxis)axis).mFrequency > 0.0f) {
+			return Vector3();
+		}
+	}
+
+	// The impulse Jolt applied to its second body.
+	const Vector3 force = to_godot(constraint->GetTotalLambdaPosition()) / last_step;
+
+	return bodies_swapped ? -force : force;
+}
+
+Vector3 JoltGeneric6DOFJoint3D::get_reaction_torque() const {
+	const JPH::SixDOFConstraint *constraint = static_cast<const JPH::SixDOFConstraint *>(jolt_ref.GetPtr());
+	if (constraint == nullptr || !enabled) {
+		return Vector3();
+	}
+
+	const JoltSpace3D *space = get_space();
+	if (space == nullptr) {
+		return Vector3();
+	}
+
+	const float last_step = space->get_last_step();
+	if (unlikely(last_step == 0.0f)) {
+		return Vector3();
+	}
+
+	// Jolt only holds a world space impulse when the three angular axes are locked. Otherwise it
+	// holds one impulse per swing and twist limit, around axes it does not expose.
+	for (int axis = AXIS_ANGULAR_X; axis <= AXIS_ANGULAR_Z; axis++) {
+		if (!constraint->IsFixedAxis((JoltAxis)axis)) {
+			return Vector3();
+		}
+	}
+
+	// The angular impulse Jolt applied to its second body.
+	const Vector3 torque = to_godot(constraint->GetTotalLambdaRotation()) / last_step;
+
+	return bodies_swapped ? -torque : torque;
+}
+
 void JoltGeneric6DOFJoint3D::rebuild() {
 	destroy();
 

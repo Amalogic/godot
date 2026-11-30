@@ -388,6 +388,9 @@ public:
 	FUNC2(joint_set_solver_priority, RID, int);
 	FUNC1RC(int, joint_get_solver_priority, RID);
 
+	FUNC1RC(Vector3, joint_get_reaction_force, RID);
+	FUNC1RC(Vector3, joint_get_reaction_torque, RID);
+
 	FUNC2(joint_disable_collisions_between_bodies, RID, bool);
 	FUNC1RC(bool, joint_is_disabled_collisions_between_bodies, RID);
 

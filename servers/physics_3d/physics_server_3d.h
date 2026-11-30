@@ -656,6 +656,9 @@ public:
 	virtual void joint_set_solver_priority(RID p_joint, int p_priority) = 0;
 	virtual int joint_get_solver_priority(RID p_joint) const = 0;
 
+	virtual Vector3 joint_get_reaction_force(RID p_joint) const { return Vector3(); }
+	virtual Vector3 joint_get_reaction_torque(RID p_joint) const { return Vector3(); }
+
 	virtual void joint_disable_collisions_between_bodies(RID p_joint, bool p_disable) = 0;
 	virtual bool joint_is_disabled_collisions_between_bodies(RID p_joint) const = 0;
 

@@ -1567,6 +1567,20 @@ int JoltPhysicsServer3D::joint_get_solver_priority(RID p_joint) const {
 	return joint->get_solver_priority();
 }
 
+Vector3 JoltPhysicsServer3D::joint_get_reaction_force(RID p_joint) const {
+	const JoltJoint3D *joint = joint_owner.get_or_null(p_joint);
+	ERR_FAIL_NULL_V(joint, Vector3());
+
+	return joint->get_reaction_force();
+}
+
+Vector3 JoltPhysicsServer3D::joint_get_reaction_torque(RID p_joint) const {
+	const JoltJoint3D *joint = joint_owner.get_or_null(p_joint);
+	ERR_FAIL_NULL_V(joint, Vector3());
+
+	return joint->get_reaction_torque();
+}
+
 void JoltPhysicsServer3D::joint_disable_collisions_between_bodies(RID p_joint, bool p_disable) {
 	JoltJoint3D *joint = joint_owner.get_or_null(p_joint);
 	ERR_FAIL_NULL(joint);

@@ -863,6 +863,25 @@
 				Sets whether the bodies attached to the [Joint3D] will collide with each other.
 			</description>
 		</method>
+		<method name="joint_get_reaction_force" qualifiers="const">
+			<return type="Vector3" />
+			<param index="0" name="joint" type="RID" />
+			<description>
+				Returns the force, in newtons and in global coordinates, that the joint applied during the last physics step to body B (the second body passed when the joint was made), at the joint's anchor. Body A received the opposite force. If the joint was made with a single body, this is the force applied to the world, the opposite of the one that body received.
+				The value is the impulse the solver applied during the step, divided by the step. While the attached bodies sleep, it keeps the last value from before they fell asleep.
+				[b]Note:[/b] Only implemented for [Generic6DOFJoint3D] when using Jolt Physics, and only if its three linear axes are locked (limits enabled, with equal lower and upper limits, and no limit spring). In every other case, this method returns [constant Vector3.ZERO].
+				[b]Note:[/b] The scene joint nodes pass a single body as body A, whichever of [member Joint3D.node_a] and [member Joint3D.node_b] is left empty.
+			</description>
+		</method>
+		<method name="joint_get_reaction_torque" qualifiers="const">
+			<return type="Vector3" />
+			<param index="0" name="joint" type="RID" />
+			<description>
+				Returns the torque, in newton-meters and in global coordinates, that the joint applied during the last physics step to body B (the second body passed when the joint was made). This is a pure couple, on top of the moment of [method joint_get_reaction_force] applied at the joint's anchor. Body A received the opposite torque. If the joint was made with a single body, this is the torque applied to the world.
+				While the attached bodies sleep, the value keeps the last one from before they fell asleep.
+				[b]Note:[/b] Only implemented for [Generic6DOFJoint3D] when using Jolt Physics, and only if its three angular axes are locked (limits enabled, with equal lower and upper limits). In every other case, this method returns [constant Vector3.ZERO].
+			</description>
+		</method>
 		<method name="joint_get_solver_priority" qualifiers="const">
 			<return type="int" />
 			<param index="0" name="joint" type="RID" />

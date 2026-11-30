@@ -120,5 +120,8 @@ public:
 	float get_applied_force() const;
 	float get_applied_torque() const;
 
+	virtual Vector3 get_reaction_force() const override;
+	virtual Vector3 get_reaction_torque() const override;
+
 	virtual void rebuild() override;
 };
