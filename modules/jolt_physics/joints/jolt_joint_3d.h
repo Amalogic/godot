@@ -43,6 +43,7 @@ class JoltJoint3D {
 protected:
 	bool enabled = true;
 	bool collision_disabled = false;
+	bool bodies_swapped = false;
 
 	int velocity_iterations = 0;
 	int position_iterations = 0;
@@ -97,6 +98,9 @@ public:
 
 	bool is_collision_disabled() const { return collision_disabled; }
 	void set_collision_disabled(bool p_disabled);
+
+	virtual Vector3 get_reaction_force() const { return Vector3(); }
+	virtual Vector3 get_reaction_torque() const { return Vector3(); }
 
 	void destroy();
 

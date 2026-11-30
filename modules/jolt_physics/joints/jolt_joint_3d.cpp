@@ -127,6 +127,7 @@ JoltJoint3D::JoltJoint3D(const JoltJoint3D &p_old_joint, JoltBody3D *p_body_a, J
 
 		SWAP(body_a, body_b);
 		SWAP(local_ref_a, local_ref_b);
+		bodies_swapped = true;
 	}
 }
 
